@@ -1,0 +1,8 @@
+POST http://localhost:8080/tasks
+
+Content-Type: application/json
+
+{
+  "title": "Study Maths",
+  "description": "Complete 20 algebra problems"
+}

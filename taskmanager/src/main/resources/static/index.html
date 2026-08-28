@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskManager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-mark">✓</div>
+            <span>TaskManager</span>
+        </div>
+
+        <nav>
+
+            <a class="nav-item active" href="#">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a class="nav-item" href="#tasks">
+                <span>✓</span>
+                My Tasks
+            </a>
+
+            <a class="nav-item" href="#completed">
+                <span>●</span>
+                Completed
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="quote">
+                <span>“</span>
+                Get things done.
+                <small>One task at a time.</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <span class="eyebrow">YOUR WORKSPACE</span>
+                <h1>Task Manager</h1>
+            </div>
+
+            <button class="add-button" onclick="openModal()">
+                <span>+</span>
+                Add Task
+            </button>
+
+        </header>
+
+
+        <!-- =========================
+             HERO
+        ========================== -->
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <span class="hero-label">
+                    STAY ORGANIZED
+                </span>
+
+                <h2>
+                    Turn plans into
+                    <span>progress.</span>
+                </h2>
+
+                <p>
+                    Keep track of your work, finish your goals,
+                    and stay focused on what matters.
+                </p>
+
+            </div>
+
+            <div class="hero-stat">
+
+                <span id="completedCount">0</span>
+
+                <small>
+                    COMPLETED
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TASK HEADER
+        ========================== -->
+
+        <div class="section-header" id="tasks">
+
+            <div>
+
+                <span class="eyebrow">
+                    OVERVIEW
+                </span>
+
+                <h2>
+                    Your Tasks
+                </h2>
+
+            </div>
+
+            <span
+                    class="task-count"
+                    id="taskCount">
+                0 tasks
+            </span>
+
+        </div>
+
+
+        <!-- =========================
+             SEARCH + FILTER
+        ========================== -->
+
+        <div class="task-tools">
+
+            <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                    autocomplete="off"
+            >
+
+            <select id="statusFilter">
+
+                <option value="all">
+                    All Tasks
+                </option>
+
+                <option value="pending">
+                    Pending
+                </option>
+
+                <option value="completed">
+                    Completed
+                </option>
+
+            </select>
+
+
+            <select id="dueFilter">
+
+                <option value="all">
+                    All Dates
+                </option>
+
+                <option value="today">
+                    Due Today
+                </option>
+
+                <option value="upcoming">
+                    Upcoming
+                </option>
+
+                <option value="overdue">
+                    Overdue
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- =========================
+             TASK LIST
+        ========================== -->
+
+        <section
+                id="taskList"
+                class="task-list">
+
+            <div class="loading">
+                Loading tasks...
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             EMPTY STATE
+        ========================== -->
+
+        <section
+                id="emptyState"
+                class="empty-state hidden">
+
+            <div class="empty-icon">
+                ✓
+            </div>
+
+            <h3>
+                You're all caught up
+            </h3>
+
+            <p>
+                No tasks yet. Create your first task and
+                start making progress.
+            </p>
+
+            <button
+                    onclick="openModal()"
+                    class="add-button">
+
+                + Create Task
+
+            </button>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ==================================================
+     CREATE / EDIT TASK MODAL
+================================================== -->
+
+<div id="modal" class="modal hidden">
+
+    <div class="modal-box">
+
+        <button
+                class="close-button"
+                onclick="closeModal()"
+                type="button">
+            ×
+        </button>
+
+        <span
+                class="eyebrow"
+                id="modalEyebrow">
+            NEW TASK
+        </span>
+
+        <h2 id="modalTitle">
+            Create a task
+        </h2>
+
+        <p class="modal-description">
+            Add something you want to accomplish.
+        </p>
+
+        <form id="taskForm">
+
+            <!-- TITLE -->
+            <label>
+                Title
+
+                <input
+                        type="text"
+                        id="title"
+                        placeholder="e.g. Study Maths"
+                        required
+                >
+            </label>
+
+
+            <!-- DESCRIPTION -->
+            <label>
+                Description
+
+                <textarea
+                        id="description"
+                        placeholder="What needs to be done?"
+                        rows="4"
+                ></textarea>
+            </label>
+
+
+            <!-- DUE DATE -->
+            <label>
+                Due Date
+
+                <input
+                        type="date"
+                        id="dueDate"
+                >
+            </label>
+
+
+            <!-- DUE TIME -->
+            <label>
+                Due Time
+
+                <input
+                        type="time"
+                        id="dueTime"
+                >
+            </label>
+
+
+            <!-- SUBMIT -->
+            <button
+                    class="submit-button"
+                    type="submit"
+                    id="submitTaskButton">
+
+                Create Task
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script src="app.js"></script>
+
+</body>
+</html>
